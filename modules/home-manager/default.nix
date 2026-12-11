@@ -11,6 +11,7 @@
     ./development
     ./editor
     ./games
+    ./hotkeys
     ./shell
     ./taskbar
     ./tools

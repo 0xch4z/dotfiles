@@ -13,8 +13,6 @@ let
 
   tomlFormat = pkgs.formats.toml { };
 
-  terminal = lib.getExe pkgs.alacritty;
-
   withSketchybar = config.x.home.taskbar.sketchybar.enable;
 
   # the event payload is appended to argv, so the subscription runs through a
@@ -304,28 +302,6 @@ let
         exec = [
           "${lib.getExe unmanagedScript}"
           "--sweep"
-        ];
-      };
-
-      "Meta + Space" = {
-        exec = [
-          "vicinae"
-          "toggle"
-        ];
-      };
-
-      "Meta + P" = {
-        exec = [
-          "vicinae"
-          "'vicinae://launch/@bl4zee1g/store.vicinae.bitwarden/browse-vault?toggle=true'"
-        ];
-      };
-
-      "Meta + Enter" = {
-        exec = [
-          "${lib.getExe pkgs.bash}"
-          "-c"
-          "open --new -a ${terminal}"
         ];
       };
     }

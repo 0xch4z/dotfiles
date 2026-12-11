@@ -155,9 +155,6 @@ in
 
           alt-shift-s = "mode service";
 
-          cmd-space = "exec-and-forget vicinae toggle";
-          cmd-p = "exec-and-forget vicinae 'vicinae://launch/@bl4zee1g/store.vicinae.bitwarden/browse-vault?toggle=true'";
-
           alt-t = "layout tiles horizontal vertical";
           alt-a = "layout accordion horizontal vertical";
           alt-f = "layout floating tiling";
@@ -218,9 +215,7 @@ in
     services.skhd = {
       enable = true;
       config = ''
-        cmd - return : open --new -a ${lib.getExe pkgs.alacritty}
         alt - space : ${lib.getExe findWindowScript}
-        alt + shift - s : ${lib.getExe pkgs.sketchybar} --reload
         alt + shift - r : ${lib.getExe pkgs.aerospace} --reload-config
       '';
     };
