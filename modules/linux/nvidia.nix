@@ -33,7 +33,7 @@ in
       modesetting.enable = true;
       powerManagement.enable = true;
       open = cfg.open;
-      # renovate: nvidia-production=595.104.02
+      # renovate: nvidia-production=620.85.02
       package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
         version = "595.104.02";
         sha256_64bit = "sha256-5CHCAuTHn1jDx/MWG75xRU67PYiTb4ggWg4yfNBMWco=";
