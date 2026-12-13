@@ -14,10 +14,8 @@
         x.actions-languageserver
         bazelisk
         buildpack
-        clang
         cmake
         codespell
-        (lib.hiPrio gcc)
         editorconfig-core-c
         (lib.hiPrio envsubst)
         gnumake
@@ -31,6 +29,8 @@
       ]
       ++ lib.optionals stdenv.hostPlatform.isLinux [
         dbus.dev
+        clang
+        (lib.hiPrio gcc)
       ];
 
     home.sessionVariables = {
@@ -41,10 +41,6 @@
         + lib.optionalString pkgs.stdenv.hostPlatform.isLinux ":${
           lib.makeSearchPath "lib/pkgconfig" [ pkgs.dbus.dev ]
         }";
-    }
-    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-      # make nix-managed clang search macOS SDK lib paths
-      CGO_LDFLAGS = "-L/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib";
     };
   };
 }
