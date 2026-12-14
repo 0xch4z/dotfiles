@@ -6,5 +6,7 @@
     ./mcp-servers.nix
     ./opencode
     ./permissions.nix
+    ./pi
+    ./sandbox.nix
   ];
 }

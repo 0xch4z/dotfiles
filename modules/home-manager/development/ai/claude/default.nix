@@ -11,6 +11,17 @@ let
   mcpCfg = config.x.home.development.ai.mcpServers;
   permCfg = config.x.home.development.ai.permissions;
   ctxCfg = config.x.home.development.ai.context;
+  sandboxCfg = config.x.home.development.ai.sandbox;
+
+  sandboxedClaude = pkgs.writeShellApplication {
+    name = "claude";
+    text = ''
+      exec ${lib.getExe sandboxCfg.package} run --profile nolabs-ai/claude ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin "--allow-launch-services"} -- ${lib.getExe cfg.package} "$@"
+    '';
+  };
+
+  effectivePackage =
+    if sandboxCfg.enable && cfg.package != null then sandboxedClaude else cfg.package;
 
   notifyCmd = (
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -19,10 +30,6 @@ let
       ''hyprctl activewindow -j | ${pkgs.jq}/bin/jq -e '.class != "Alacritty"' > /dev/null && hyprctl notify -1 3000 'rgb(ff1ea3)' ''
   );
 
-  # language servers come from the shared registry in development/lsp.nix, which
-  # each language module contributes to when it is enabled. commands are absolute
-  # store paths (an lspmux shim when multiplexing is on), so binary name
-  # mismatches (lua-language-server vs lua-ls) never matter here.
   registered = lib.filterAttrs (
     _: srv: srv.extensionToLanguage != { }
   ) config.x.home.development.lsp.resolved;
@@ -69,9 +76,9 @@ in
 
     programs.claude-code = {
       enable = true;
-      inherit (cfg) package;
+      package = effectivePackage;
 
-      context = ctxCfg.rendered;
+      context = ctxCfg.renderedFor "claude";
 
       settings = {
         defaultMode = "acceptEdits";
@@ -96,6 +103,13 @@ in
               ];
             }
           ];
+        };
+      }
+      // lib.optionalAttrs sandboxCfg.enable {
+        # nono is used as the sandbox instead
+        sandbox = {
+          enabled = false;
+          allowUnsandboxedCommands = false;
         };
       };
     };

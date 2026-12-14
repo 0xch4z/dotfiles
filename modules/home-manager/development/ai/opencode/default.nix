@@ -65,7 +65,7 @@ in
         permission = permCfg.rendered.opencode;
       };
 
-      context = ctxCfg.rendered;
+      context = ctxCfg.renderedFor "opencode";
     };
   };
 }

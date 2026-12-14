@@ -18,10 +18,27 @@ let
       text = lib.mkOption {
         type = lib.types.lines;
       };
+
+      harnesses = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.listOf (
+            lib.types.enum [
+              "claude"
+              "opencode"
+              "pi"
+            ]
+          )
+        );
+        default = null;
+      };
     };
   };
 
-  ordered = lib.sort (a: b: a.order < b.order) (lib.attrValues cfg.sections);
+  orderedFor =
+    harness:
+    lib.sort (a: b: a.order < b.order) (
+      lib.filter (s: s.harnesses == null || lib.elem harness s.harnesses) (lib.attrValues cfg.sections)
+    );
 in
 {
   options.x.home.development.ai.context = {
@@ -32,16 +49,17 @@ in
       default = { };
     };
 
-    rendered = lib.mkOption {
-      type = lib.types.str;
+    renderedFor = lib.mkOption {
+      type = lib.types.functionTo lib.types.str;
       internal = true;
-      default = "";
+      default = _harness: "";
     };
   };
 
   config = lib.mkIf (config.x.home.development.enable && cfg.enable) {
     x.home.development.ai.context = {
-      rendered = lib.concatMapStringsSep "\n\n" (s: lib.removeSuffix "\n" s.text) ordered;
+      renderedFor =
+        harness: lib.concatMapStringsSep "\n\n" (s: lib.removeSuffix "\n" s.text) (orderedFor harness);
 
       sections = {
         role = {
@@ -107,8 +125,10 @@ in
             comments). Do not be overly verbose in anything you write. Do not take
             the reader for an idiot. Do not state the obvious unless you are
             intentionally doing a deep dive. Comments that state the obvious and
-            descriptions of rudimentary code are unnecessary. Lastly, do not treat
-            code comments as a log of changes or substituted behavior.
+            descriptions of rudimentary code are unnecessary. Avoid writing
+            comments that serve only as a checklist of perscribed direction by me.
+            Lastly, do not treat code comments as a log of changes or substituted
+            behavior.
 
             Default to no comment. Write one only when a competent reader would
             have a question the code cannot answer — a workaround, an external
@@ -116,7 +136,9 @@ in
             it.
 
             One line is the norm. Needing a paragraph means the code should
-            change instead.
+            change instead. Obviously there are exceptions, but know that you
+            are bad at writing text for humans and I will certainly be editing
+            it, so don't put a lot of effort in.
 
             This applies to option descriptions, API docs, and docstrings too.
             No exemption for things that look like documentation.
@@ -131,7 +153,7 @@ in
 
             Avoid em-dashes, excessive punctuation or "`" for referencing symbols
             and other AI-isms. Again generally prefer informal unless instructed
-            otherwise.
+            otherwise. No ascii or markdown tables unless instructed.
           '';
         };
 
@@ -164,6 +186,10 @@ in
 
         running-commands = {
           order = 65;
+          harnesses = [
+            "claude"
+            "opencode"
+          ];
           text = ''
             # Running commands
 
