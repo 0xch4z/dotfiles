@@ -40,6 +40,12 @@
 
   environment.systemPackages = with pkgs; [ k3s ];
 
+  fileSystems."/mnt/das" = {
+    device = "/dev/disk/by-uuid/34cdc7db-db6a-4d83-832b-4ad96dd7bdf7";
+    fsType = "ext4";
+    options = [ "nofail" "x-systemd.device-timeout=120" ];
+  };
+
   time.timeZone = "America/New_York";
 
   system.stateVersion = "24.11";
