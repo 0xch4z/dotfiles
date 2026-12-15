@@ -100,5 +100,7 @@
     initialPassword = "2300";
   };
 
+  x.services.keyring.enable = true;
+
   system.stateVersion = "24.11";
 }

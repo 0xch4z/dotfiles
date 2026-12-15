@@ -4,6 +4,7 @@
     ./audio.nix
     ./gaming.nix
     ./keyd.nix
+    ./keyring.nix
     ./nix-ld.nix
     ./nvidia.nix
     ./peripherals.nix
