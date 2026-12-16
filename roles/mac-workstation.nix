@@ -14,6 +14,19 @@
     x.home.applications.utility.gitify.enable = true;
     x.home.fonts.apple-nerdfont.enable = true;
 
+    home.packages = [
+      pkgs.betterdisplay
+      pkgs.m1ddc
+    ];
+
+    # 15 = DisplayPort 1 (MCCS input select)
+    x.home.desktop.rift.extraBindings."Ctrl + Meta + D".exec = [
+      (lib.getExe pkgs.m1ddc)
+      "set"
+      "input"
+      "15"
+    ];
+
     x.home.theme.font.mono = "SFMono Nerd Font";
 
     home.activation = {
