@@ -53,6 +53,12 @@
     };
   };
 
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+    useRoutingFeatures = "client";
+  };
+
   boot.loader = {
     systemd-boot.configurationLimit = 10;
     systemd-boot.extraEntries = {
