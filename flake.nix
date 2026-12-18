@@ -67,12 +67,12 @@
     };
 
     nix-darwin-browsers = {
-      url = "github:wuz/nix-darwin-browsers?shallow=1";
+      url = "github:wuz/nix-darwin-browsers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin-firefox = {
-      url = "github:bandithedoge/nixpkgs-firefox-darwin?shallow=1";
+      url = "github:bandithedoge/nixpkgs-firefox-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -97,7 +97,10 @@
     };
 
     # necessary for linking per-user apps to /Applications directory on MacOS
-    mac-app-util.url = "github:hraban/mac-app-util";
+    mac-app-util = {
+      url = "github:hraban/mac-app-util";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
 
     ashell.url = "github:MalpenZibo/ashell/0.11.0";
 

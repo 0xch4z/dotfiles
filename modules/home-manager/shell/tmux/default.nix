@@ -1,14 +1,18 @@
 {
   config,
+  lib,
   pkgs,
   self,
   ...
 }:
 let
+  inherit (lib)
+    mkEnableOption
+    ;
+
   inherit (self.lib)
     templateFile
     mkOption
-    mkEnabledOption
     types
     mkIf
     ;
@@ -21,7 +25,7 @@ let
 in
 {
   options.x.home.shell.tmux = {
-    enable = mkEnabledOption "Enable tmux home-manager module.";
+    enable = mkEnableOption "Enable tmux home-manager module.";
 
     historyLimit = mkOption {
       type = types.ints.u32;
@@ -40,7 +44,7 @@ in
         };
       in
       {
-        enable = true;
+        enable = false;
         package = tmuxOsc66;
         sensibleOnTop = false;
         shell = "${pkgs.fish}/bin/fish";
@@ -59,7 +63,6 @@ in
         };
 
         plugins = with pkgs.unstable.tmuxPlugins; [
-          # TODO: tmux-resurrect
           pain-control
           tmux-fzf
           tmux-floax

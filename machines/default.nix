@@ -80,6 +80,9 @@ lib.mapAttrs buildMachine {
   charbook = {
     os = "darwin";
   };
+  charstu = {
+    os = "darwin";
+  };
   USMK9RK6N3FN2 = {
     os = "darwin";
   };
